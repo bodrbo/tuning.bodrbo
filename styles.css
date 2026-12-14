@@ -466,7 +466,66 @@ footer>span a{color:#8294a6;text-decoration:underline;text-underline-offset:3px}
   .boat-intro,.hdpe-explainer,.boat-models,.boat-project-path{padding:70px 20px}.boat-intro{gap:28px}.boat-intro h2,.hdpe-explainer__copy h2,.boat-models__heading h2,.boat-project-path h2{font-size:37px}.boat-intro>p:not(.boat-intro__mark){font-size:16px}.boat-intro__mark{display:none}.hdpe-explainer__lead{grid-template-columns:1fr;gap:38px}.hdpe-explainer__material{min-height:270px;padding:27px}.hdpe-explainer__material i{right:27px;bottom:27px}.hdpe-explainer__copy>p:not(.eyebrow){font-size:15px}.hdpe-benefits{grid-template-columns:1fr;margin-top:48px}.hdpe-benefits article{min-height:0;padding:25px 22px}.hdpe-benefits h3{max-width:none;margin:34px 0 12px}.boat-models__heading{display:block}.boat-models__heading>p{margin-top:24px}.boat-showcase{min-height:0;margin-top:38px}.boat-showcase__copy{padding:50px 20px}.boat-showcase__copy h3{font-size:58px}.boat-showcase__copy .button{width:100%}.boat-showcase__actions{align-items:stretch}.boat-showcase__gallery{grid-template-columns:1fr 1fr;grid-template-rows:360px 180px;min-height:0}.boat-showcase__gallery .boat-showcase__main{grid-column:1/-1;grid-row:auto}.boat-showcase__gallery:not(.boat-showcase__gallery--three):not(.boat-showcase__gallery--two) figure:last-child{display:none}.boat-showcase__gallery--three{grid-template-rows:360px 180px}.boat-showcase__gallery--two{grid-template-columns:1fr;grid-template-rows:360px 220px}.boat-showcase__gallery--two .boat-showcase__main{grid-column:auto}.boat-project-path__steps{grid-template-columns:1fr}.boat-project-path article{min-height:0}.boat-project-path article h3{margin-top:30px}
   .boat-detail-breadcrumbs{padding:15px 20px;overflow-x:auto;white-space:nowrap}.boat-detail-hero__copy{padding:55px 20px 65px}.boat-detail-hero h1{font-size:clamp(66px,23vw,90px)}.boat-detail-hero__lead{font-size:16px}.boat-detail-hero__actions{flex-direction:column}.boat-detail-hero__actions .button{width:100%}.boat-detail-hero__visual{min-height:0;aspect-ratio:4/3}.boat-detail-hero__visual img{object-fit:cover;object-position:center}.boat-detail-hero__visual figcaption{right:20px;bottom:21px}.boat-detail-specs,.boat-detail-project{padding:70px 20px}.boat-detail-specs__heading h2,.boat-detail-gallery__heading h2,.boat-detail-project h2{font-size:37px}.boat-spec-grid{grid-template-columns:repeat(2,1fr)}.boat-spec-grid>div,.boat-spec-grid--five>div,.boat-spec-grid--five>div:nth-last-child(-n+2){grid-column:auto;min-height:150px;padding:21px 17px}.boat-spec-grid--five>div:last-child{grid-column:1/-1}.boat-spec-grid dd{font-size:33px}.boat-detail-gallery{grid-template-columns:1fr;grid-template-rows:auto auto auto}.boat-detail-gallery__heading{grid-column:auto;padding:65px 20px}.boat-detail-gallery__primary,.boat-detail-gallery__secondary{grid-row:auto;grid-column:auto;aspect-ratio:4/3}.boat-detail-gallery img{object-fit:cover;object-position:center}.boat-detail-project__steps{grid-template-columns:1fr}.boat-detail-project article{min-height:0}.boat-detail-project article h3{margin-top:32px}
 }
-@media(max-width:380px){.boat-spec-grid{grid-template-columns:1fr}.boat-spec-grid>div,.boat-spec-grid--five>div:last-child{grid-column:auto;min-height:128px}}
+@media(max-width:1000px){
+  .boats-hero__visual{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:14px;
+    min-height:0;
+    padding:20px;
+  }
+  .boats-hero__visual:before{display:none}
+  .boats-hero__boat{
+    position:relative;
+    inset:auto;
+    width:auto;
+    height:auto;
+  }
+  .boats-hero__boat figcaption{
+    position:static;
+    background:#003454;
+  }
+  .boat-showcase__gallery,
+  .boat-showcase__gallery--two,
+  .boat-showcase__gallery--three{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    grid-auto-rows:auto;
+    min-height:0;
+  }
+  .boat-showcase__gallery .boat-showcase__main{grid-column:auto;grid-row:auto}
+  .boat-showcase__gallery:not(.boat-showcase__gallery--three):not(.boat-showcase__gallery--two) figure:last-child{display:block}
+  .boat-detail-hero__visual{min-height:0;aspect-ratio:auto}
+  .boat-detail-specs{grid-template-columns:minmax(0,1fr)}
+  .boat-detail-specs__heading{min-width:0}
+  .boat-detail-specs__heading h2{overflow-wrap:anywhere}
+  .boat-detail-hero__visual:before{display:none}
+  .boat-detail-hero__visual figcaption{
+    position:static;
+    padding:22px 20px;
+    background:#003454;
+  }
+  .boat-detail-gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto}
+  .boat-detail-gallery__heading,
+  .boat-detail-gallery__primary,
+  .boat-detail-gallery__secondary{grid-column:auto;grid-row:auto;aspect-ratio:auto}
+  .boats-hero__boat img,
+  .boat-showcase__gallery img,
+  .boat-detail-hero__visual img,
+  .boat-detail-gallery img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    object-position:center;
+  }
+  .boat-showcase__gallery figure:hover img,
+  .boat-detail-gallery figure:hover img{transform:none}
+}
+@media(max-width:760px){
+  .boats-hero__boat--gx,.boats-hero__boat--fx{grid-column:1/-1}
+}
+@media(max-width:380px){.boat-detail-specs__heading h2{font-size:32px}.boat-spec-grid{grid-template-columns:1fr}.boat-spec-grid>div,.boat-spec-grid--five>div:last-child{grid-column:auto;min-height:128px}}
 
 /* Winter storage */
 .storage-teaser{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(390px,.75fr);min-height:650px;background:#003454;color:#fff}
