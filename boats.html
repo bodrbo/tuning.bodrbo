@@ -35,7 +35,7 @@
         "@type": "ItemList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "GX Maran", "url": "https://bodrbo-tuning.ru/lodki-xmaran/gx-maran/", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "190000"}}},
-          {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "RS Maran", "url": "https://bodrbo-tuning.ru/lodki-xmaran/#rs-maran", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "197000"}}},
+          {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "RS Maran", "url": "https://bodrbo-tuning.ru/lodki-xmaran/rs-maran/", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "197000"}}},
           {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "X Maran", "url": "https://bodrbo-tuning.ru/lodki-xmaran/x-maran/", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "139000"}}},
           {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "FX Maran", "url": "https://bodrbo-tuning.ru/lodki-xmaran/fx-maran/", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "187000"}}}
         ]
@@ -43,7 +43,7 @@
     }
   </script>
   <link rel="icon" href="/assets/brand/current/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=29">
+  <link rel="stylesheet" href="/styles.css?v=30">
 </head>
 <body class="boats-page">
   <noscript><div><img src="https://mc.yandex.ru/watch/104372402" style="position:absolute; left:-9999px;" alt=""></div></noscript>
@@ -83,22 +83,22 @@
       </div>
       <div class="boats-hero__visual" aria-label="Модели GX Maran, RS Maran, X Maran и FX Maran">
         <span class="boats-hero__wordmark" aria-hidden="true">XM</span>
-        <figure class="boats-hero__boat boats-hero__boat--gx">
+        <a class="boats-hero__boat boats-hero__boat--gx" href="/lodki-xmaran/gx-maran/" aria-label="Подробнее о лодке GX Maran">
           <img src="/assets/boats/xmaran/gx-maran/gx-maran-hero.webp" alt="Лодка из ПНД GX Maran" fetchpriority="high">
-          <figcaption><small>Модель 01 · 190 000 ₽</small><strong>GX Maran</strong></figcaption>
-        </figure>
-        <figure class="boats-hero__boat boats-hero__boat--rs">
+          <span class="boats-hero__caption"><small>Модель 01 · 190 000 ₽</small><strong>GX Maran</strong></span>
+        </a>
+        <a class="boats-hero__boat boats-hero__boat--rs" href="/lodki-xmaran/rs-maran/" aria-label="Подробнее о лодке RS Maran">
           <img src="/assets/boats/xmaran/rs-maran/rs-maran-hero.webp" alt="Лодка из ПНД RS Maran" fetchpriority="high">
-          <figcaption><small>Модель 02 · 197 000 ₽</small><strong>RS Maran</strong></figcaption>
-        </figure>
-        <figure class="boats-hero__boat boats-hero__boat--x">
+          <span class="boats-hero__caption"><small>Модель 02 · 197 000 ₽</small><strong>RS Maran</strong></span>
+        </a>
+        <a class="boats-hero__boat boats-hero__boat--x" href="/lodki-xmaran/x-maran/" aria-label="Подробнее о лодке X Maran">
           <img src="/assets/boats/xmaran/x-maran/x-maran-hero.webp" alt="Лодка из ПНД X Maran" fetchpriority="high">
-          <figcaption><small>Модель 03 · 139 000 ₽</small><strong>X Maran</strong></figcaption>
-        </figure>
-        <figure class="boats-hero__boat boats-hero__boat--fx">
+          <span class="boats-hero__caption"><small>Модель 03 · 139 000 ₽</small><strong>X Maran</strong></span>
+        </a>
+        <a class="boats-hero__boat boats-hero__boat--fx" href="/lodki-xmaran/fx-maran/" aria-label="Подробнее о лодке FX Maran">
           <img src="/assets/boats/xmaran/fx-maran/fx-maran-hero.webp" alt="Лодка из ПНД FX Maran" fetchpriority="high">
-          <figcaption><small>Модель 04 · 187 000 ₽</small><strong>FX Maran</strong></figcaption>
-        </figure>
+          <span class="boats-hero__caption"><small>Модель 04 · 187 000 ₽</small><strong>FX Maran</strong></span>
+        </a>
       </div>
     </section>
 
@@ -144,7 +144,7 @@
           <p>Рассмотрим модель под ваш сценарий эксплуатации и соберём итоговую конфигурацию вместе с мотором и оборудованием.</p>
           <dl class="boat-showcase__price"><dt>Базовая комплектация</dt><dd>190 000 ₽</dd></dl>
           <div class="boat-showcase__actions">
-            <a class="button" href="/lodki-xmaran/gx-maran/">Подробнее о модели</a>
+            <a class="button boat-showcase__model-link" href="/lodki-xmaran/gx-maran/">Подробнее о модели</a>
             <a class="boat-showcase__request-link" href="#boat-request" data-request-model="GX Maran">Запросить комплектацию →</a>
           </div>
         </div>
@@ -162,7 +162,10 @@
           <h3>RS<br><em>Maran</em></h3>
           <p>Подберём состав проекта без лишнего оборудования: от силовой установки до навигации, света и организации кокпита.</p>
           <dl class="boat-showcase__price"><dt>Базовая комплектация</dt><dd>197 000 ₽</dd></dl>
-          <a class="button" href="#boat-request" data-request-model="RS Maran">Запросить комплектацию</a>
+          <div class="boat-showcase__actions">
+            <a class="button boat-showcase__model-link" href="/lodki-xmaran/rs-maran/">Подробнее о модели</a>
+            <a class="boat-showcase__request-link" href="#boat-request" data-request-model="RS Maran">Запросить комплектацию →</a>
+          </div>
         </div>
         <div class="boat-showcase__gallery">
           <figure class="boat-showcase__main"><img src="/assets/boats/xmaran/rs-maran/rs-maran-hero.webp" alt="RS Maran — общий вид" loading="lazy"></figure>
@@ -179,7 +182,7 @@
           <p>Разберём открытую компоновку под ваши задачи и подберём мотор, электрику и оборудование как единый проект.</p>
           <dl class="boat-showcase__price"><dt>Базовая комплектация</dt><dd>139 000 ₽</dd></dl>
           <div class="boat-showcase__actions">
-            <a class="button" href="/lodki-xmaran/x-maran/">Подробнее о модели</a>
+            <a class="button boat-showcase__model-link" href="/lodki-xmaran/x-maran/">Подробнее о модели</a>
             <a class="boat-showcase__request-link" href="#boat-request" data-request-model="X Maran">Запросить комплектацию →</a>
           </div>
         </div>
@@ -197,7 +200,7 @@
           <p>Спроектируем двухконсольную компоновку под ваш сценарий и соберём согласованный комплект мотора, электрики и оборудования.</p>
           <dl class="boat-showcase__price"><dt>Базовая комплектация</dt><dd>187 000 ₽</dd></dl>
           <div class="boat-showcase__actions">
-            <a class="button" href="/lodki-xmaran/fx-maran/">Подробнее о модели</a>
+            <a class="button boat-showcase__model-link" href="/lodki-xmaran/fx-maran/">Подробнее о модели</a>
             <a class="boat-showcase__request-link" href="#boat-request" data-request-model="FX Maran">Запросить комплектацию →</a>
           </div>
         </div>

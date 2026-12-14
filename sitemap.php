@@ -15,6 +15,7 @@ $urls = [
     $siteUrl . '/zimnee-hranenie-lodok/',
     $siteUrl . '/lodki-xmaran/',
     $siteUrl . '/lodki-xmaran/gx-maran/',
+    $siteUrl . '/lodki-xmaran/rs-maran/',
     $siteUrl . '/lodki-xmaran/x-maran/',
     $siteUrl . '/lodki-xmaran/fx-maran/',
     $siteUrl . '/lodochnye-motory-marine-rocket/',

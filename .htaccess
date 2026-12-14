@@ -48,6 +48,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{THE_REQUEST} \s/+boat-gx-maran\.html(?:[?\s]) [NC]
   RewriteRule ^boat-gx-maran\.html$ /lodki-xmaran/gx-maran/ [R=301,L,NE]
 
+  RewriteCond %{THE_REQUEST} \s/+boat-rs-maran\.html(?:[?\s]) [NC]
+  RewriteRule ^boat-rs-maran\.html$ /lodki-xmaran/rs-maran/ [R=301,L,NE]
+
   RewriteCond %{THE_REQUEST} \s/+boat-x-maran\.html(?:[?\s]) [NC]
   RewriteRule ^boat-x-maran\.html$ /lodki-xmaran/x-maran/ [R=301,L,NE]
 
@@ -114,6 +117,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^zimnee-hranenie-lodok/?$ winter-storage.html [L]
   RewriteRule ^lodki-xmaran/?$ boats.html [L]
   RewriteRule ^lodki-xmaran/gx-maran/?$ boat-gx-maran.html [L]
+  RewriteRule ^lodki-xmaran/rs-maran/?$ boat-rs-maran.html [L]
   RewriteRule ^lodki-xmaran/x-maran/?$ boat-x-maran.html [L]
   RewriteRule ^lodki-xmaran/fx-maran/?$ boat-fx-maran.html [L]
   RewriteRule ^proekty/?$ projects.php [L]
