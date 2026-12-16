@@ -16,6 +16,20 @@
   document.body.prepend(bar);
 
   const svgNS = 'http://www.w3.org/2000/svg';
+  const logo = header.querySelector('.brand__logo');
+  if (logo) {
+    const logoWrap = document.createElement('div');
+    logoWrap.className = 'ny-brand-logo';
+    logo.before(logoWrap);
+    logoWrap.append(logo);
+    const hat = document.createElementNS(svgNS, 'svg');
+    hat.setAttribute('class', 'ny-brand-hat');
+    hat.setAttribute('viewBox', '0 0 120 80');
+    hat.setAttribute('aria-hidden', 'true');
+    hat.setAttribute('focusable', 'false');
+    hat.innerHTML = '<path fill="#df302e" d="M18 55C23 37 31 12 54 9c23-3 43 9 51 27-9-3-17-10-25-10-4 9-2 19 5 29Z"/><path fill="#f65146" d="M24 50c7-21 17-34 34-36-14 8-20 23-22 38Z"/><path fill="#b82128" d="M80 26c-4 9-2 19 5 29H68c-1-12 3-23 12-29Z"/><rect x="10" y="50" width="84" height="19" rx="9.5" fill="#fffdf5"/><path fill="#e9e9e3" d="M12 61c18 4 58 5 80-1-1 5-4 9-9 9H20c-4 0-7-3-8-8Z"/><path fill="#fffdf5" d="m104 27 5 1 4 4 1 5-2 5-5 3-5-1-4-3-2-5 2-5Z"/>';
+    logoWrap.append(hat);
+  }
   const garland = document.createElementNS(svgNS, 'svg');
   garland.setAttribute('class', 'ny-garland');
   garland.setAttribute('viewBox', '0 0 1440 55');

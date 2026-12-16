@@ -30,8 +30,8 @@ function render_catalog_unavailable(): void
       <title>Каталог обновляется — Бодрый Боцман</title>
       <link rel="icon" href="/assets/brand/current/favicon.svg" type="image/svg+xml">
       <link rel="stylesheet" href="/styles.css?v=28">
-      <link rel="stylesheet" href="/new-year.css?v=1">
-      <script src="/new-year.js?v=1" defer></script>
+      <link rel="stylesheet" href="/new-year.css?v=2">
+      <script src="/new-year.js?v=2" defer></script>
     </head>
     <body class="new-year-season case-page">
       <header class="site-header site-header--solid">
@@ -156,8 +156,8 @@ $schema = [
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
   <link rel="icon" href="/assets/brand/current/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=28">
-  <link rel="stylesheet" href="/new-year.css?v=1">
-  <script src="/new-year.js?v=1" defer></script>
+  <link rel="stylesheet" href="/new-year.css?v=2">
+  <script src="/new-year.js?v=2" defer></script>
 </head>
 <body class="new-year-season motor-product-page">
   <noscript><div><img src="https://mc.yandex.ru/watch/104372402" style="position:absolute; left:-9999px;" alt=""></div></noscript>
