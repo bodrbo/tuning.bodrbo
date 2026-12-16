@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="styles.css?v=30">
   <link rel="stylesheet" href="/video-blog.css?v=3">
   <link rel="stylesheet" href="/new-year.css?v=1">
+  <link rel="stylesheet" href="/new-year-promo.css?v=1">
   <script src="/new-year.js?v=1" defer></script>
 </head>
 <body class="new-year-season new-year-home">
@@ -90,7 +91,7 @@
         <p class="hero__lead">От технического обслуживания и установки оборудования до полной реконструкции катера.</p>
         <div class="hero__tags"><span>Корпус</span><span>Двигатель</span><span>Электрика</span><span>Электроника</span><span>Салон</span><span>Палуба</span></div>
         <div class="hero__actions">
-          <a class="button" href="#request">Рассчитать стоимость</a>
+          <button class="button ny-promo-trigger" type="button" aria-haspopup="dialog" aria-controls="new-year-gifts" data-open-gifts><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v11h16V10M2 6h20v5H2zM12 6v15"/><path d="M12 6H8.5a2.5 2.5 0 1 1 2.2-3.7L12 6Zm0 0h3.5a2.5 2.5 0 1 0-2.2-3.7L12 6Z"/></svg><span data-gift-trigger-label>Забрать подарок</span></button>
           <a class="button button--ghost" href="#projects">Смотреть наши работы</a>
         </div>
         <div class="trust-row">
@@ -255,9 +256,45 @@
     <span>© Бодрый Боцман, 2026 · <a href="/privacy/">Политика обработки персональных данных</a></span>
   </footer>
   <div class="toast" role="status" aria-live="polite">Спасибо! Заявка отправлена — скоро мы свяжемся с вами.</div>
+  <dialog class="ny-promo-dialog" id="new-year-gifts" aria-labelledby="ny-gifts-title" aria-describedby="ny-gifts-lead">
+    <button class="ny-promo-close" type="button" aria-label="Закрыть подарки" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <div class="ny-promo-content">
+      <p class="ny-promo-kicker">Бодрый Новый год · 2027</p>
+      <h2 class="ny-promo-title" id="ny-gifts-title">Для вас есть<br><em>кое-что под ёлкой</em></h2>
+      <p class="ny-promo-lead" id="ny-gifts-lead">Пусть новый сезон начнётся с приятного.<br>Выбрать можно только один подарок.</p>
+      <div class="ny-promo-scene">
+        <img class="ny-promo-tree" src="/assets/seasonal/promo-tree.webp" alt="Новогодняя ёлка с тёплыми огнями и украшениями в фирменных цветах" width="768" height="1152" loading="lazy" decoding="async" fetchpriority="low">
+        <div class="ny-promo-presents" role="group" aria-label="Выберите подарок"><button class="ny-present ny-present--orange" type="button" data-gift="orange" aria-label="Открыть оранжевый подарок" aria-pressed="false"><span class="ny-present__box" aria-hidden="true"><span class="ny-present__ribbon"></span></span><span class="ny-present__lid" aria-hidden="true"></span><span class="ny-present__bow" aria-hidden="true"></span><span class="ny-present__spark" aria-hidden="true">✦</span></button><button class="ny-present ny-present--teal" type="button" data-gift="teal" aria-label="Открыть бирюзовый подарок" aria-pressed="false"><span class="ny-present__box" aria-hidden="true"><span class="ny-present__ribbon"></span></span><span class="ny-present__lid" aria-hidden="true"></span><span class="ny-present__bow" aria-hidden="true"></span><span class="ny-present__spark" aria-hidden="true">✦</span></button><button class="ny-present ny-present--white" type="button" data-gift="white" aria-label="Открыть белый подарок" aria-pressed="false"><span class="ny-present__box" aria-hidden="true"><span class="ny-present__ribbon"></span></span><span class="ny-present__lid" aria-hidden="true"></span><span class="ny-present__bow" aria-hidden="true"></span><span class="ny-present__spark" aria-hidden="true">✦</span></button><button class="ny-present ny-present--navy" type="button" data-gift="navy" aria-label="Открыть синий подарок" aria-pressed="false"><span class="ny-present__box" aria-hidden="true"><span class="ny-present__ribbon"></span></span><span class="ny-present__lid" aria-hidden="true"></span><span class="ny-present__bow" aria-hidden="true"></span><span class="ny-present__spark" aria-hidden="true">✦</span></button></div>
+      </div>
+      <p class="ny-promo-caption">Один подарок<span aria-hidden="true">✦</span>Только для вас</p>
+      <div class="ny-promo-reveal" role="status" aria-live="polite" aria-atomic="true">
+        <h3>Какой подарок выберете вы?</h3>
+        <p>Нажмите на коробку — и узнаете, что внутри.<br>После открытия изменить выбор уже нельзя.</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="ny-coupon-dialog" id="new-year-coupon" aria-labelledby="ny-coupon-title" aria-describedby="ny-coupon-description ny-coupon-condition">
+    <article class="ny-coupon">
+      <header class="ny-coupon-header">
+        <span>Бодрый Боцман</span><span>2027</span>
+        <button class="ny-coupon-close" type="button" aria-label="Закрыть купон" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </header>
+      <div class="ny-coupon-body">
+        <p class="ny-coupon-eyebrow"><span aria-hidden="true">✦</span> Ваш новогодний подарок</p>
+        <div class="ny-coupon-value" aria-hidden="true"></div>
+        <h2 id="ny-coupon-title"></h2>
+        <p id="ny-coupon-description"></p>
+        <p class="ny-coupon-condition" id="ny-coupon-condition" hidden></p>
+        <div class="ny-coupon-perforation" aria-hidden="true"><span>НОВОГОДНИЙ КУПОН</span></div>
+        <a class="button ny-promo-apply" href="#request">Оставить заявку <span aria-hidden="true">↗</span></a>
+        <p class="ny-coupon-saved"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Этот подарок уже закреплён за вами</p>
+      </div>
+    </article>
+  </dialog>
   <script src="/site-content.php"></script>
   <script src="/video-blog.js?v=3"></script>
   <script src="boat-model-search.js?v=2"></script>
   <script src="script.js?v=6"></script>
+  <script src="/new-year-promo.js?v=1"></script>
 </body>
 </html>

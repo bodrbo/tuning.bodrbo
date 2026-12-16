@@ -1,0 +1,108 @@
+.ny-promo-trigger{gap:10px}
+.ny-promo-trigger svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.ny-promo-open{overflow:hidden}
+.ny-promo-dialog{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:30px 24px;border:0;color:#fff;background:transparent;overflow:auto;overscroll-behavior:contain;font-family:Arial,Helvetica,sans-serif}
+.ny-promo-dialog::backdrop{background:#001826dc;backdrop-filter:blur(15px) saturate(.6);-webkit-backdrop-filter:blur(15px) saturate(.6)}
+.ny-promo-dialog[open]{display:flex;flex-direction:column;align-items:center}
+.ny-promo-close{position:fixed;top:24px;right:28px;display:grid;place-items:center;z-index:5;width:46px;height:46px;border:1px solid #a6cedb40;border-radius:50%;background:#00345470;color:#d7edf0;cursor:pointer;transition:background .2s,transform .2s}
+.ny-promo-close:hover{background:#007b88;transform:rotate(90deg)}
+.ny-promo-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ny-promo-content{position:relative;width:min(940px,100%);margin:auto;text-align:center;isolation:isolate}
+.ny-promo-content:before{content:'';position:absolute;inset:60px 0 90px;z-index:-1;background:radial-gradient(ellipse,#0e7f8738,transparent 65%);pointer-events:none}
+.ny-promo-kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:#ffc98a;font:10px/1.5 monospace;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+.ny-promo-kicker:before,.ny-promo-kicker:after{content:'';width:30px;height:1px;background:#ffc98a55}
+.ny-promo-title{margin:0;color:#fff;font-size:clamp(34px,4.2vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1;text-transform:uppercase}
+.ny-promo-title em{font-style:normal;color:#ff8a36}
+.ny-promo-lead{margin:17px auto 0;color:#b9d1db;font-size:14px;line-height:1.6;max-width:480px}
+.ny-promo-scene{position:relative;height:432px;width:min(640px,100%);margin:14px auto 0}
+.ny-promo-scene:after{content:'';position:absolute;z-index:-1;bottom:-6px;left:2%;right:2%;height:90px;border-radius:50%;background:radial-gradient(ellipse,#91cccb23,transparent 68%);filter:blur(8px)}
+.ny-promo-tree{position:absolute;inset:0;width:100%;height:410px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 24px #0003)}
+.ny-promo-presents{position:absolute;inset:auto 0 0;display:flex;align-items:end;justify-content:center;gap:22px;padding:24px 12px 0}
+.ny-present{--box:#f56712;--shade:#a23500;--lid:#ff842e;--ribbon:#ffe1b6;position:relative;display:block;flex:0 1 101px;height:104px;min-width:0;padding:0;border:0;outline-offset:12px;background:none;color:white;cursor:pointer;transition:transform .28s,filter .28s;filter:drop-shadow(0 13px 10px #0006);-webkit-tap-highlight-color:transparent}
+.ny-present:before{content:'';position:absolute;inset:35% -12% -18%;z-index:-1;background:radial-gradient(ellipse,#ffb04d45,transparent 70%);opacity:0;transition:opacity .3s}
+.ny-present:hover,.ny-present:focus-visible{transform:translateY(-9px) rotate(-3deg);filter:drop-shadow(0 12px 18px #ffa34b25)}
+.ny-present:hover:before,.ny-present:focus-visible:before,.ny-present[aria-pressed=true]:before{opacity:1}
+.ny-present[aria-pressed=true]{transform:translateY(-7px)}
+.ny-present--teal{--box:#068795;--shade:#035362;--lid:#22aab2;--ribbon:#d7edf0;height:85px;flex-basis:120px;transform:rotate(-5deg)}
+.ny-present--white{--box:#dbe9e6;--shade:#8faeae;--lid:#f4faf6;--ribbon:#f6751c;height:92px;flex-basis:92px;transform:rotate(5deg)}
+.ny-present--navy{--box:#16516b;--shade:#063448;--lid:#246d83;--ribbon:#3cc7c2;height:116px;flex-basis:82px;transform:rotate(3deg)}
+.ny-present__box{position:absolute;inset:24px 0 0;border-radius:2px;background:linear-gradient(105deg,var(--box) 72%,var(--shade));box-shadow:inset 0 1px 0 #ffffff35,inset -2px 0 0 #0002}
+.ny-present__box:after{content:'';position:absolute;top:0;right:0;width:16%;height:100%;background:#00000010;border-left:1px solid #0000000a}
+.ny-present__ribbon{position:absolute;top:0;bottom:0;left:43%;width:17%;background:linear-gradient(90deg,var(--ribbon),var(--ribbon) 60%,#ffffff75);box-shadow:1px 0 2px #0002}
+.ny-present__lid{position:absolute;top:16px;left:-4%;width:108%;height:18px;border-radius:2px;background:linear-gradient(100deg,var(--lid) 74%,var(--box));box-shadow:0 4px 3px #0002}
+.ny-present__lid:after{content:'';position:absolute;inset:0 auto 0 43.5%;width:16%;background:var(--ribbon)}
+.ny-present__bow{position:absolute;top:0;left:50%;width:8px;height:20px;margin-left:-4px;z-index:1;background:var(--ribbon);border-radius:8px;transform:rotate(-5deg)}
+.ny-present__bow:before,.ny-present__bow:after{content:'';position:absolute;bottom:1px;width:28px;height:16px;border:5px solid var(--ribbon);border-radius:65% 65% 15% 65%;box-shadow:inset 0 0 3px #0002,0 1px 2px #0003}
+.ny-present__bow:before{right:3px;transform:rotate(20deg)}
+.ny-present__bow:after{left:3px;transform:scaleX(-1) rotate(20deg)}
+.ny-present__spark{position:absolute;right:-11px;top:-9px;color:#ffca88;font-size:22px;opacity:0;transform:scale(.3);transition:opacity .25s,transform .25s}
+.ny-present[aria-pressed=true] .ny-present__spark{opacity:1;transform:scale(1)}
+.ny-present[aria-pressed=true] .ny-present__lid{transform:translateY(-6px) rotate(-5deg)}
+.ny-present__lid{transition:transform .25s}
+.ny-promo-caption{margin:27px 0 0;color:#bad7dc;font-size:11px;letter-spacing:.04em}
+.ny-promo-caption>span{display:inline-block;margin:0 8px;color:#ff994c}
+.ny-promo-reveal{max-width:480px;min-height:105px;margin:17px auto 0;padding:22px 24px;border:1px solid #8fc1c22b;border-radius:8px;background:#00345450;box-shadow:0 10px 40px #00162120;transition:border-color .2s}
+.ny-promo-reveal h3{margin:0 0 8px;color:#fff;font-size:18px;letter-spacing:-.02em}
+.ny-promo-reveal p{margin:0;color:#a8c6d1;font-size:12px;line-height:1.6}
+.ny-promo-apply{gap:20px;min-height:48px;margin-top:20px;padding:0 24px;font-size:11px}
+.ny-promo-dialog :focus-visible{outline:2px solid #ffc98a;outline-offset:6px}
+.ny-promo-dialog[open] .ny-promo-content{animation:ny-promo-enter .45s ease-out both}
+@keyframes ny-promo-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(min-height:950px){.ny-promo-scene{height:490px}.ny-promo-tree{height:470px}}
+@media(max-width:600px){
+  .ny-promo-dialog{padding:64px 18px 24px}.ny-promo-close{top:14px;right:14px;width:40px;height:40px}
+  .ny-promo-kicker{font-size:8px;letter-spacing:.14em;margin-bottom:14px}.ny-promo-kicker:before,.ny-promo-kicker:after{width:20px}
+  .ny-promo-title{font-size:clamp(30px,8.5vw,43px)}.ny-promo-lead{font-size:12px;max-width:280px;margin-top:13px}
+  .ny-promo-scene{height:333px;margin-top:8px}.ny-promo-tree{height:320px;width:calc(100% + 24px);max-width:none;left:-12px}
+  .ny-promo-presents{gap:15px;padding:20px 10px 0}.ny-present{height:82px;flex-basis:79px}.ny-present--teal{height:67px;flex-basis:90px}.ny-present--white{height:73px;flex-basis:70px}.ny-present--navy{height:88px;flex-basis:66px}
+  .ny-present__box{top:21px}.ny-present__lid{top:15px;height:14px}.ny-present__bow{top:1px;height:16px;width:6px;margin-left:-3px}.ny-present__bow:before,.ny-present__bow:after{width:22px;height:13px;border-width:4px}
+  .ny-promo-caption{margin-top:24px;font-size:10px}.ny-promo-reveal{min-height:101px;padding:18px 16px;margin-top:15px}.ny-promo-reveal h3{font-size:16px}.ny-promo-reveal p{font-size:11px}
+}
+@media(max-height:740px) and (min-width:601px){.ny-promo-dialog{padding:24px}.ny-promo-scene{height:340px}.ny-promo-tree{height:325px}.ny-promo-title{font-size:40px}.ny-promo-kicker{margin-bottom:10px}.ny-promo-lead{margin-top:10px}.ny-promo-reveal{min-height:90px;padding:17px 24px}.ny-promo-caption{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.ny-promo-dialog[open] .ny-promo-content{animation:none}.ny-promo-dialog *{transition:none!important}}
+
+/* A single opening, followed by a separate ticket in the center of the screen. */
+.ny-present:disabled{cursor:default}
+.ny-present:disabled:not([aria-pressed=true]){opacity:.42;filter:saturate(.6);transform:none}
+.ny-present.is-opening{z-index:4;animation:ny-gift-shake 1.7s ease-in-out both;filter:drop-shadow(0 0 25px #ffc98a80)}
+.ny-present.is-opening:before{inset:-110% -90%;opacity:1;background:radial-gradient(ellipse,#ffe2a599,#ff862b20 35%,transparent 65%);animation:ny-gift-glow 1.7s ease-out both}
+.ny-present.is-opening .ny-present__lid,.ny-present.is-opening .ny-present__bow{animation:ny-lid-burst 1.1s cubic-bezier(.2,.8,.25,1) .45s both}
+.ny-present.is-opening .ny-present__spark{animation:ny-spark-burst 1.4s ease-out .3s both}
+.ny-confetti{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.ny-confetti i{position:absolute;left:var(--x);top:var(--y);width:8px;height:13px;background:var(--color);border-radius:1px;opacity:0;animation:ny-confetti-burst 1.45s cubic-bezier(.12,.6,.35,1) var(--delay) both}
+.ny-confetti i:nth-child(3n){width:7px;height:7px;border-radius:50%}
+.ny-confetti i:nth-child(7n){width:15px;height:15px;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+@keyframes ny-gift-shake{0%{transform:translateY(-7px) rotate(0)}12%{transform:translateY(-7px) rotate(-8deg)}23%{transform:translateY(-7px) rotate(7deg)}33%{transform:translateY(-10px) rotate(-5deg)}46%{transform:translateY(-22px) scale(1.09)}70%,100%{transform:translateY(-13px) scale(1.04)}}
+@keyframes ny-lid-burst{0%{transform:translateY(0) rotate(-5deg);opacity:1}55%{transform:translate(-15px,-95px) rotate(-23deg);opacity:1}100%{transform:translate(-28px,-130px) rotate(-36deg);opacity:0}}
+@keyframes ny-gift-glow{0%{transform:scale(.3);opacity:0}40%{transform:scale(.7);opacity:.5}65%{transform:scale(1.3);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@keyframes ny-spark-burst{0%{transform:scale(.4);opacity:0}35%{transform:translate(12px,-30px) scale(2);opacity:1}100%{transform:translate(22px,-70px) scale(.8);opacity:0}}
+@keyframes ny-confetti-burst{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}40%{transform:translate(calc(var(--dx) * .6),calc(var(--dy) - 145px)) rotate(calc(var(--spin) * .5));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--spin));opacity:0}}
+
+.ny-coupon-dialog{position:fixed;inset:0;width:min(520px,calc(100% - 32px));height:fit-content;max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:13px;background:#fff8ed;color:#00263f;box-shadow:0 30px 120px #0008,0 0 80px #ff9a4025;overflow:auto;overscroll-behavior:contain;font-family:Arial,Helvetica,sans-serif}
+.ny-coupon-dialog::backdrop{background:radial-gradient(ellipse at center,#00647025,transparent 65%),#001826df;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ny-coupon-dialog[open]{animation:ny-coupon-enter .6s cubic-bezier(.16,1,.3,1) both}
+.ny-coupon-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:16px 21px 16px 28px;background:#002f49;color:#fff8ed;border-bottom:3px solid #ff862b}
+.ny-coupon-header>span:first-child{margin-right:auto;font-size:14px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.ny-coupon-header>span:nth-child(2){font:12px/1 monospace;color:#ffc98a;letter-spacing:.06em}
+.ny-coupon-close{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;padding:0;border:1px solid #ffffff3b;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.ny-coupon-close:hover{background:#ffffff1a}
+.ny-coupon-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ny-coupon-body{padding:29px 35px 25px;text-align:center;overflow:hidden}
+.ny-coupon-eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#54747c}
+.ny-coupon-eyebrow>span{font-size:19px;color:#ed6d0f;line-height:1}
+.ny-coupon-value{font-size:108px;line-height:.98;font-weight:900;letter-spacing:-.065em;color:#ed6d0f;white-space:nowrap}
+.ny-coupon-body h2{max-width:380px;margin:15px auto 0;color:#002f49;font-size:27px;font-weight:800;line-height:1.12;letter-spacing:-.035em}
+#ny-coupon-description{margin:18px 0 0;color:#526b72;font-size:14px;line-height:1.65}
+.ny-coupon-condition{padding:13px 15px;margin:19px 0 0;border:1px solid #008b982e;border-radius:5px;background:#0097a70b;color:#003e50;font-size:12px;line-height:1.55;font-weight:700}
+.ny-coupon-condition[hidden]{display:none}
+.ny-coupon-perforation{position:relative;margin:28px -35px 0;border-top:2px dashed #00345438}
+.ny-coupon-perforation:before,.ny-coupon-perforation:after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#00263f}
+.ny-coupon-perforation:before{left:-12px}.ny-coupon-perforation:after{right:-12px}
+.ny-coupon-perforation span{position:relative;display:table;margin:-6px auto 0;padding:0 12px;background:#fff8ed;color:#5e7d84;font:8px/1 monospace;letter-spacing:.16em}
+.ny-coupon-body .ny-promo-apply{display:flex;width:100%;margin-top:24px;min-height:54px;font-size:12px;box-shadow:0 7px 22px #ff670020}
+.ny-coupon-saved{display:flex;justify-content:center;align-items:center;gap:7px;margin:16px 0 0;color:#54747c;font-size:10px;line-height:1.5}
+.ny-coupon-saved svg{width:15px;height:15px;fill:none;stroke:#008d92;stroke-width:1.8;flex-shrink:0}
+.ny-coupon-dialog :focus-visible{outline:2px solid #ed6d0f;outline-offset:4px}
+@keyframes ny-coupon-enter{from{opacity:0;transform:translateY(24px) scale(.88) rotate(-4deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@media(max-width:600px){.ny-coupon-header{padding:12px 14px 12px 21px;gap:10px}.ny-coupon-header>span:first-child{font-size:12px}.ny-coupon-header>span:nth-child(2){font-size:10px}.ny-coupon-body{padding:25px 24px 23px}.ny-coupon-value{font-size:clamp(60px,19vw,84px)}.ny-coupon-body h2{font-size:23px}.ny-coupon-eyebrow{font-size:8px;margin-bottom:19px;letter-spacing:.07em}#ny-coupon-description{font-size:13px}.ny-coupon-condition{font-size:11px}.ny-coupon-perforation{margin-left:-24px;margin-right:-24px}.ny-coupon-saved{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ny-coupon-dialog[open]{animation:none}.ny-coupon-dialog *{transition:none!important}.ny-present.is-opening,.ny-present.is-opening *{animation:none!important}.ny-confetti{display:none}}
