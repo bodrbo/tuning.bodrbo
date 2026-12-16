@@ -54,8 +54,10 @@ if (!$project) {
   <title>Проект не найден — Бодрый Боцман</title>
   <link rel="icon" href="/assets/brand/current/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=28">
+  <link rel="stylesheet" href="/new-year.css?v=1">
+  <script src="/new-year.js?v=1" defer></script>
 </head>
-<body class="case-page">
+<body class="new-year-season case-page">
   <header class="site-header site-header--solid">
     <a class="brand" href="/" aria-label="Бодрый Боцман — на главную">
       <img class="brand__logo" src="/assets/brand/current/bodry-botsman-combined-side-2lines-light.svg" alt="Бодрый Боцман">
@@ -144,8 +146,10 @@ $schema = [
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
   <link rel="icon" href="/assets/brand/current/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=28">
+  <link rel="stylesheet" href="/new-year.css?v=1">
+  <script src="/new-year.js?v=1" defer></script>
 </head>
-<body class="case-page">
+<body class="new-year-season case-page">
   <noscript><div><img src="https://mc.yandex.ru/watch/104372402" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <header class="site-header site-header--solid">
     <a class="brand" href="/" aria-label="Бодрый Боцман — на главную">

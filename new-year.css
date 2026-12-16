@@ -1,0 +1,80 @@
+/* New Year 2026–2027: shared decoration and approved homepage. */
+.new-year-season{--ny-ice:#d7edf0;--ny-warm:#ffc98a;--ny-orange:#ff6700;--ny-night:#00263f;--ny-teal:#0097a7}
+.ny-topline{position:absolute;top:0;left:0;z-index:22;width:100%;height:36px;padding:0 max(28px,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;background:#001d31;color:#c5dbe2;font-size:11px;letter-spacing:.04em}
+.ny-topline>span{text-transform:uppercase;font-size:9px;letter-spacing:.15em}
+.ny-topline strong{font-size:11px;font-weight:500;color:#ffc98a}
+.ny-snow-toggle{border:0;background:transparent;color:#c5dbe2;font-size:10px;padding:8px 0;cursor:pointer;min-width:70px;text-align:right}
+.new-year-season .site-header{position:relative;margin-top:36px;background:#002f4c;overflow:visible}
+.new-year-season .site-header .brand{position:relative;z-index:2}
+.ny-garland{position:absolute;bottom:-38px;left:0;width:100%;height:55px;pointer-events:none;overflow:visible}
+.ny-wire{fill:none;stroke:#849b91;stroke-width:1;opacity:.7}
+.ny-bulb path{stroke:#94a391;stroke-width:1;fill:none}
+.ny-bulb ellipse{fill:#ffd9a1;filter:drop-shadow(0 0 5px #ffb44c);animation:ny-glow 5s ease-in-out infinite;animation-delay:var(--delay)}
+.ny-bulb:nth-of-type(3n) ellipse{fill:#ff8730}
+.ny-bulb:nth-of-type(4n) ellipse{fill:#b8e3df;filter:drop-shadow(0 0 5px #82d8d0)}
+.new-year-season .mobile-menu{top:140px}
+.new-year-home .hero{padding-top:0;min-height:735px;background:#00263f}
+.new-year-home .hero__photo{inset:0 0 0 31%;background-image:url('/assets/seasonal/workshop-new-year.jpg');background-position:63% center;filter:none}
+.new-year-home .hero__photo:after{background:linear-gradient(90deg,#00263f 0%,#00263ff0 8%,#00263f90 28%,#00263f08 65%),linear-gradient(0deg,#00263ff2 0%,#00263f08 38%,#00263f15 80%)}
+.new-year-home .hero__grid{inset:0;opacity:.5}
+.new-year-home .hero__content{padding:58px 0 60px}
+.ny-greeting{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:#ffc98a;font-size:13px;font-weight:500;letter-spacing:.02em}
+.ny-greeting>span{font-size:24px;line-height:1;color:#ff8c35}
+.new-year-home .hero .eyebrow{font-size:10px;letter-spacing:.13em;color:#8dcbd1;margin-bottom:18px}
+.new-year-home .hero h1{font-size:clamp(48px,4.4vw,70px);max-width:680px;line-height:.98}
+.new-year-home .hero__lead{max-width:460px;font-size:16px;line-height:1.6;color:#d4e4e9}
+.new-year-home .hero__tags{max-width:500px;gap:12px 18px;margin:24px 0}
+.new-year-home .hero__tags span{font-size:10px;color:#b8d2dc}
+.new-year-home .hero__tags span:not(:last-child):after{margin-left:18px}
+.new-year-home .hero__actions{margin-top:30px;gap:12px}
+.new-year-home .hero__actions .button{padding:0 22px;min-height:55px;font-size:11px}
+.new-year-home .hero__actions .button--ghost{border-color:#86bdc366;background:#00263f6e}
+.new-year-home .trust-row{margin-top:38px}
+.new-year-home .trust-row>div{padding:0 18px}
+.new-year-home .trust-row>div:first-child{padding-left:0}
+.new-year-home .trust-row b{font-size:14px}
+.new-year-home .trust-row span{font-size:10px;color:#abc4cf}
+.new-year-home .hero__marker{font:9px/1.5 monospace;letter-spacing:.14em;color:#c3d9df9c;right:28px;bottom:22px}
+.ny-year{position:absolute;right:6%;bottom:82px;width:154px;height:154px;border:1px solid #ffc98a80;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(-8deg);color:#ffc98a;background:#00263f7a;z-index:3;box-shadow:0 0 0 7px #00263f25;backdrop-filter:blur(8px)}
+.ny-year span{font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.ny-year strong{font-size:47px;font-weight:800;letter-spacing:-.06em;line-height:1.25}
+.ny-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21;transition:opacity .4s}
+.ny-snow.is-off{opacity:0}.ny-snow.is-off .ny-flake{animation-play-state:paused}
+.ny-flake{position:absolute;top:-15px;left:var(--x);width:var(--size);height:var(--size);background:#fff;border-radius:50%;opacity:0;animation:ny-fall var(--duration) linear infinite;animation-delay:var(--delay)}
+.ny-wish{padding:32px max(28px,calc((100vw - 1440px)/2));display:flex;align-items:center;gap:27px;background:#e9f2f3;border-bottom:1px solid #cfdde1}
+.ny-wish>svg{width:77px;flex-shrink:0;fill:none;stroke:#007b88;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ny-wish .ny-star{stroke:#ff6700}
+.ny-wish h2{margin:0 0 8px;font-size:21px;font-weight:750;letter-spacing:-.03em}
+.ny-wish p{margin:0;max-width:680px;font-size:13px;line-height:1.6;color:#526b76}
+.ny-wish>a{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;color:#007b88}
+.ny-wish>a span{margin-left:15px;font-size:20px}
+.new-year-home .services{padding-top:80px}
+.new-year-home .storage-teaser__visual>span{background:#ff6700;color:#fff}
+.new-year-home .request{position:relative}
+.new-year-home .request:before{content:'В новый сезон — полным ходом';position:absolute;left:max(28px,calc((100vw - 1440px)/2));top:30px;color:#ffc98a;font-size:11px;letter-spacing:.06em}
+.new-year-season a:focus-visible,.new-year-season button:focus-visible{outline:2px solid #ffb96a;outline-offset:5px}
+@keyframes ny-fall{0%{transform:translate(0,-10px);opacity:0}10%{opacity:.55}90%{opacity:.3}100%{transform:translate(45px,calc(100vh + 30px));opacity:0}}
+@keyframes ny-glow{0%,100%{opacity:.65}50%{opacity:1}}
+@media(min-width:1600px){.new-year-home .hero__content{padding-top:75px}.new-year-home .hero{min-height:785px}}
+@media(max-width:1100px){.ny-year{right:4%;bottom:90px;width:132px;height:132px}.new-year-home .hero__photo{left:20%}.ny-wish{gap:20px}.ny-wish>a{white-space:normal;min-width:140px}.ny-wish h2{font-size:19px}}
+@media(max-width:760px){
+  .ny-topline{height:32px;padding:0 20px;gap:8px}.ny-topline>span{display:none}.ny-topline strong{font-size:10px}.ny-snow-toggle{font-size:10px}
+  .new-year-season .site-header{padding:0 20px;margin-top:32px}.new-year-season .mobile-menu{top:110px}
+  .ny-garland{height:37px;bottom:-25px;width:100%}.ny-bulb:nth-of-type(even){display:none}.ny-bulb ellipse{rx:6px}
+  .new-year-home .hero{min-height:0;padding:0 0 260px}
+  .new-year-home .hero__content{width:calc(100% - 40px);padding:48px 0 30px}
+  .ny-greeting{font-size:11px;gap:8px;margin-bottom:27px}.ny-greeting>span{font-size:20px}
+  .new-year-home .hero .eyebrow{font-size:8px;letter-spacing:.09em}.new-year-home .hero .eyebrow i{margin:0 5px 2px;width:3px;height:3px}
+  .new-year-home .hero h1{font-size:clamp(35px,8.4vw,59px);line-height:1;letter-spacing:-.045em;margin-bottom:20px}
+  .new-year-home .hero__lead{font-size:14px;max-width:450px}
+  .new-year-home .hero__tags{margin:20px 0;gap:9px 13px}.new-year-home .hero__tags span{font-size:9px}.new-year-home .hero__tags span:not(:last-child):after{margin-left:13px}
+  .new-year-home .hero__actions{flex-direction:row;gap:9px;margin-top:24px;flex-wrap:wrap}.new-year-home .hero__actions .button{min-height:51px;flex:1;padding:0 12px;font-size:9px;white-space:nowrap}
+  .new-year-home .trust-row{gap:15px;flex-wrap:wrap;margin-top:28px}.new-year-home .trust-row>div{padding:0;border:0;gap:6px}.new-year-home .trust-row b{font-size:12px}.new-year-home .trust-row span{font-size:9px}
+  .new-year-home .hero__photo{inset:auto 0 0;height:380px;background-position:100% 58%}.new-year-home .hero__photo:after{background:linear-gradient(180deg,#00263f 0%,#00263f50 22%,transparent 55%,#00263f75)}
+  .new-year-home .hero__grid{display:none}.ny-year{width:95px;height:95px;bottom:35px;right:25px}.ny-year strong{font-size:32px}.ny-year span{font-size:6px}.new-year-home .hero__marker{font-size:6px;bottom:13px;left:20px;right:auto}
+  .ny-wish{padding:28px 20px;gap:17px;flex-wrap:wrap}.ny-wish>svg{width:49px;align-self:flex-start;margin-top:2px}.ny-wish>div{flex:1;min-width:210px}.ny-wish h2{font-size:19px;line-height:1.2}.ny-wish p{font-size:12px}.ny-wish>a{margin-left:66px}
+  .new-year-home .services{padding-top:60px}.new-year-home .request:before{left:20px;top:24px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.ny-bulb ellipse{animation:none}.ny-flake{animation:none;top:var(--static-y);opacity:.35}}
+
+.ny-decoration-paused .ny-flake,.ny-decoration-paused .ny-bulb ellipse{animation-play-state:paused}
