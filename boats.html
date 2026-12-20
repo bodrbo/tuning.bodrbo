@@ -46,8 +46,9 @@
   <link rel="stylesheet" href="/styles.css?v=30">
   <link rel="stylesheet" href="/new-year.css?v=2">
   <script src="/new-year.js?v=2" defer></script>
+  <link rel="stylesheet" href="/boat-contact.css?v=2">
 </head>
-<body class="new-year-season boats-page">
+<body class="new-year-season boats-page" data-lead-department="dealer">
   <noscript><div><img src="https://mc.yandex.ru/watch/104372402" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <header class="site-header site-header--solid">
     <a class="brand" href="/" aria-label="Бодрый Боцман — на главную">
@@ -222,9 +223,37 @@
       </div>
     </section>
 
-    <section class="request boat-request" id="boat-request">
-      <div><p class="eyebrow">Подбор XMaran</p><h2>Начнём<br>с вашей задачи.</h2><p>Оставьте контакты и выбранную модель. Специалист уточнит сценарий эксплуатации и предложит подходящую конфигурацию.</p></div>
+    <section class="boat-showroom" aria-labelledby="boat-showroom-title">
+      <div class="boat-showroom__copy">
+        <p class="eyebrow">Познакомьтесь с лодкой вживую</p>
+        <h2 id="boat-showroom-title">Вы из Петербурга?</h2>
+        <h3>Запишитесь на просмотр в нашем дилерском центре</h3>
+        <p>Посмотрите лодки, оцените компоновку и обсудите мотор и оснащение со специалистом.</p>
+        <span class="boat-showroom__place">Дилерский центр · Порзолово</span>
+        <a class="button" href="#boat-request" data-boat-contact-mode="visit">Записаться на просмотр</a>
+      </div>
+      <div class="boat-showroom__photos">
+        <a href="/assets/showroom/xmaran-dealer-center.webp" target="_blank" rel="noopener" aria-label="Открыть фото лодок XMaran в дилерском центре, в новой вкладке"><img src="/assets/showroom/xmaran-dealer-center.webp" alt="Лодки XMaran в дилерском центре Бодрый Боцман" width="1280" height="576" loading="lazy" decoding="async"></a>
+        <a href="/assets/showroom/gx-maran-in-showroom.webp" target="_blank" rel="noopener" aria-label="Открыть фото GX Maran в дилерском центре, в новой вкладке"><img src="/assets/showroom/gx-maran-in-showroom.webp" alt="GX Maran в дилерском центре — вид спереди" width="1280" height="576" loading="lazy" decoding="async"></a>
+        <a href="/assets/showroom/gx-maran-at-dealer-center.webp" target="_blank" rel="noopener" aria-label="Открыть фото GX Maran с другого борта, в новой вкладке"><img src="/assets/showroom/gx-maran-at-dealer-center.webp" alt="GX Maran в дилерском центре — вид с другого борта" width="1280" height="576" loading="lazy" decoding="async"></a>
+      </div>
+    </section>
+
+    <section class="boat-delivery" aria-labelledby="boat-delivery-title">
+      <div><h2 id="boat-delivery-title">Из другого города?</h2><h3>Давайте рассчитаем доставку</h3><p>Укажите город и интересующую модель. Подберём вариант перевозки и рассчитаем стоимость доставки вашей лодки.</p></div>
+      <a class="button" href="#boat-request" data-boat-contact-mode="enquiry" data-boat-contact-purpose="delivery">Рассчитать доставку</a>
+    </section>
+
+    <section class="request boat-request" id="boat-request" data-boat-contact>
+      <div><p class="eyebrow">Подбор XMaran</p><h2 data-contact-heading>Начнём<br>с вашей задачи.</h2><p data-contact-lead>Оставьте контакты и выбранную модель. Специалист уточнит сценарий эксплуатации и предложит подходящую конфигурацию.</p></div>
+      <div class="boat-contact__forms">
+        <div class="boat-contact-tabs" role="tablist" aria-label="Выберите способ связи">
+          <button id="boat-enquiry-tab" type="button" role="tab" aria-selected="true" aria-controls="boat-enquiry-panel" data-boat-contact-tab="enquiry">Заявка и доставка</button>
+          <button id="boat-visit-tab" type="button" role="tab" aria-selected="false" aria-controls="boat-visit-panel" tabindex="-1" data-boat-contact-tab="visit">Запись на просмотр</button>
+        </div>
+        <div class="boat-contact-panel" id="boat-enquiry-panel" role="tabpanel" aria-labelledby="boat-enquiry-tab" data-boat-contact-panel="enquiry">
       <form id="lead-form" action="/submit-request.php" method="post">
+        <input type="hidden" name="form_type" value="dealer_enquiry">
         <input type="hidden" name="request_id" value="">
         <input type="hidden" name="source_url" value="">
         <label class="form-trap" aria-hidden="true">Сайт компании<input name="company_website" tabindex="-1" autocomplete="off"></label>
@@ -239,10 +268,31 @@
           </div>
           <p class="boat-model-status" data-boat-model-status aria-live="polite">Введите хотя бы 2 символа — понимаем и русское написание</p>
         </div>
+        <input type="hidden" name="request_purpose" value="">
+        <label class="form-wide">Город доставки <small>(если нужен расчёт)</small><input name="delivery_city" autocomplete="address-level2" maxlength="160" placeholder="Например, Москва"></label>
         <label class="form-wide">Пожелания к комплектации<textarea name="message" rows="3" placeholder="Расскажите, как планируете использовать лодку"></textarea></label>
         <button class="button form-wide" type="submit">Получить консультацию</button>
         <p class="form-note form-wide">Нажимая кнопку отправки формы, вы даёте согласие на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
       </form>
+        </div>
+        <div class="boat-contact-panel" id="boat-visit-panel" role="tabpanel" aria-labelledby="boat-visit-tab" data-boat-contact-panel="visit" hidden>
+          <form id="boat-visit-form" action="/submit-request.php" method="post" data-lead-form data-lead-photo="false" data-success-message="Заявка на просмотр принята. Даниил позвонит, чтобы согласовать время.">
+            <input type="hidden" name="form_type" value="dealer_visit">
+            <input type="hidden" name="request_id" value="">
+            <input type="hidden" name="source_url" value="">
+            <label class="form-trap" aria-hidden="true">Сайт компании<input name="company_website" tabindex="-1" autocomplete="off"></label>
+            <label>Ваше имя<input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Александр"></label>
+            <label>Телефон<input name="phone" autocomplete="tel" type="tel" required maxlength="40" placeholder="+7 999 000-00-00"></label>
+            <label class="form-wide">Модель лодки<select name="boat_model" required><option value="">Выберите модель</option><option>GX Maran</option><option>FX Maran</option><option>RS Maran</option><option>X Maran</option></select></label>
+            <label class="form-wide">Желаемая дата просмотра<input type="date" name="visit_date" required aria-describedby="visit-date-hint"></label>
+            <p class="boat-visit-hint form-wide" id="visit-date-hint">Даниил позвонит вам, чтобы согласовать время.</p>
+            <label class="form-wide">Комментарий <small>(необязательно)</small><textarea name="message" rows="2" maxlength="1600" placeholder="Что хотели бы посмотреть или обсудить?"></textarea></label>
+            <button class="button form-wide" type="submit">Отправить заявку на просмотр</button>
+            <p class="boat-contact-status form-wide" data-lead-status aria-live="polite"></p>
+            <p class="form-note form-wide">Нажимая кнопку, вы даёте согласие на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -256,6 +306,7 @@
   <div class="toast" role="status" aria-live="polite">Спасибо! Заявка отправлена — скоро мы свяжемся с вами.</div>
   <script src="/site-content.php"></script>
   <script src="/boat-model-search.js?v=2"></script>
-  <script src="/script.js?v=6"></script>
+  <script src="/boat-contact.js?v=2"></script>
+  <script src="/script.js?v=8"></script>
 </body>
 </html>

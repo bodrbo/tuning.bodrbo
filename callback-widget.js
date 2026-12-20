@@ -1,5 +1,6 @@
 (() => {
   if (document.querySelector('.callback-launcher')) return;
+  const isDealer = document.body.dataset.leadDepartment === 'dealer';
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = '/callback-widget.css?v=1';
@@ -8,7 +9,7 @@
   const launcher = document.createElement('button');
   launcher.className = 'callback-launcher';
   launcher.type = 'button';
-  launcher.setAttribute('aria-label', 'Запросить обратный звонок у Даниила, мастера-приёмщика');
+  launcher.setAttribute('aria-label', isDealer ? 'Запросить обратный звонок у Даниила, специалиста дилерского центра' : 'Запросить обратный звонок у Даниила, мастера-приёмщика');
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-controls', 'callback-panel');
   launcher.setAttribute('aria-expanded', 'false');
@@ -19,14 +20,14 @@
   panel.setAttribute('aria-labelledby', 'callback-title');
   panel.innerHTML = `
     <header class="callback-panel__header">
-      <img src="/assets/team/daniil.jpg" alt="Даниил, мастер-приёмщик">
-      <div><h2 id="callback-title">Даниил</h2><p>Мастер-приёмщик</p></div>
+      <img src="/assets/team/daniil.jpg" alt="Даниил, ${isDealer ? 'специалист дилерского центра' : 'мастер-приёмщик'}">
+      <div><h2 id="callback-title">Даниил</h2><p>${isDealer ? 'Дилерский центр' : 'Мастер-приёмщик'}</p></div>
       <button type="button" class="callback-close" aria-label="Закрыть форму">×</button>
     </header>
     <div class="callback-panel__body">
-      <p class="callback-greeting">Здравствуйте! Помогу с ремонтом, оборудованием и обслуживанием лодки. Оставьте номер и опишите задачу — я с Вами свяжусь</p>
+      <p class="callback-greeting">${isDealer ? 'Здравствуйте! Помогу выбрать лодку, подобрать комплектацию и рассчитать доставку. Оставьте номер и опишите задачу — я с Вами свяжусь' : 'Здравствуйте! Помогу с ремонтом, оборудованием и обслуживанием лодки. Оставьте номер и опишите задачу — я с Вами свяжусь'}</p>
       <form id="callback-form" action="/submit-request.php" method="post" data-lead-form>
-        <input type="hidden" name="form_type" value="callback">
+        <input type="hidden" name="form_type" value="${isDealer ? 'dealer_callback' : 'callback'}">
         <input type="hidden" name="request_id">
         <input type="hidden" name="source_url">
         <label class="callback-trap" aria-hidden="true">Сайт компании<input name="company_website" tabindex="-1" autocomplete="off"></label>
@@ -42,7 +43,7 @@
         <label for="callback-phone">Ваш телефон</label>
         <input id="callback-phone" name="phone" type="tel" autocomplete="tel" required minlength="10" maxlength="40" placeholder="+7 999 000-00-00">
         <label for="callback-message">Комментарий</label>
-        <textarea id="callback-message" name="message" maxlength="2000" rows="3" placeholder="Что нужно сделать с лодкой?"></textarea>
+        <textarea id="callback-message" name="message" maxlength="2000" rows="3" placeholder="${isDealer ? 'Какая лодка или комплектация вас интересует?' : 'Что нужно сделать с лодкой?'}"></textarea>
         <button class="button callback-submit" type="submit">Запросить звонок</button>
         <p class="callback-consent">Нажимая кнопку, вы даёте согласие на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
         <p class="callback-status" data-lead-status role="status" aria-live="polite"></p>

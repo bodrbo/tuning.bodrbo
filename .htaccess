@@ -11,7 +11,7 @@ ErrorDocument 404 /404.html
 
   # Данные админки, резервные копии и PHP-библиотека не являются публичными.
   RewriteRule ^content(?:/|$) - [F,L,NC]
-  RewriteRule ^(?:content-functions|admin-config(?:\.example)?)\.php$ - [R=404,L,NC]
+  RewriteRule ^(?:content-functions|dealer-visit-functions|admin-config(?:\.example)?)\.php$ - [R=404,L,NC]
 
   # Единственное главное зеркало сайта — без www, на основном домене.
   RewriteCond %{HTTP_HOST} ^(?:www\.bodrbo-tuning\.ru|tuning\.bodrbo\.ru)$ [NC]

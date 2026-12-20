@@ -1,0 +1,42 @@
+/* Two ways to choose a boat: visit the showroom or request a delivery estimate. */
+.boat-showroom{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(35px,5vw,85px);padding:85px max(28px,calc((100vw - var(--max))/2));background:#003454;color:#fff;align-items:center}
+.boat-showroom__copy h2,.boat-delivery h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.045em;text-transform:uppercase}
+.boat-showroom__copy h3{max-width:480px;margin:24px 0 0;font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.025em;font-weight:600}
+.boat-showroom__copy>p:not(.eyebrow){max-width:450px;margin:23px 0;color:#b5cdd7;font-size:15px;line-height:1.75}
+.boat-showroom__place{display:block;margin:28px 0 19px;font-size:11px;color:#8ab9c5;letter-spacing:.06em;text-transform:uppercase}
+.boat-showroom__photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.boat-showroom__photos a{display:block;min-width:0;overflow:hidden;background:#00263f}
+.boat-showroom__photos a:first-child{grid-column:1/-1}
+.boat-showroom__photos img{display:block;width:100%;height:auto;aspect-ratio:20/9;object-fit:contain;transition:filter .2s}
+.boat-showroom__photos a:hover img{filter:brightness(1.06)}
+.boat-showroom__photos a:focus-visible{outline:2px solid #ff8a32;outline-offset:4px}
+.boat-delivery{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:58px max(28px,calc((100vw - var(--max))/2));background:#e8f0f2;border-bottom:1px solid #cfdde1}
+.boat-delivery h2{font-size:clamp(30px,3vw,44px)}
+.boat-delivery h3{margin:12px 0;color:#007b88;font-size:24px;font-weight:500;letter-spacing:-.025em}
+.boat-delivery p{max-width:650px;margin:0;color:#526b76;font-size:14px;line-height:1.7}
+.boat-delivery .button{flex-shrink:0}
+.boat-contact__forms{min-width:0;padding:27px;background:#f2f7f8;border-radius:8px;color:#082c3b}
+.boat-contact-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:27px;border:1px solid #cfdde1;border-radius:5px;background:#e4edf0}
+.boat-contact-tabs button{min-width:0;min-height:48px;padding:10px 12px;border:0;border-radius:3px;background:transparent;color:#526b76;font-size:12px;line-height:1.4;font-weight:700;cursor:pointer}
+.boat-contact-tabs button[aria-selected=true]{background:#003454;color:#fff;box-shadow:0 2px 6px #00263f18}
+.boat-contact-tabs button:focus-visible{outline:2px solid #ff6700;outline-offset:2px}
+.boat-contact-panel[hidden]{display:none}
+.boat-contact-panel form{min-width:0}
+.request .boat-contact__forms label{color:#486570}
+.request .boat-contact__forms input,.request .boat-contact__forms textarea,.request .boat-contact__forms select{max-width:100%;color:#082c3b;border-bottom-color:#9bb2bb}
+.request .boat-contact__forms input:focus,.request .boat-contact__forms textarea:focus,.request .boat-contact__forms select:focus{border-bottom-color:#0097a7}
+.request .boat-contact__forms input[readonly]{color:#486570;opacity:1}
+.request .boat-contact__forms select{display:block;width:100%;margin-top:8px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid #9bb2bb;border-radius:0;font:inherit;color:#082c3b;outline:none}
+.request .boat-contact__forms input[type=date]{width:100%;min-width:0;padding:13px 10px;margin-top:10px;border:1px solid #9bb2bb;border-radius:4px;background:#fff;color-scheme:light;font-size:16px}
+.boat-visit-hint{margin:0;color:#526b76;font-size:12px;line-height:1.6}
+.boat-contact__forms button[type=submit]:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+.boat-contact-status:empty{display:none}
+.boat-contact-status{margin:0;font-size:13px;line-height:1.6;color:#007b88}
+.boat-contact-status[data-state=error]{color:#a72424}
+.boat-contact-status[data-state=success]{padding:14px;background:#e0efed;border-left:3px solid #0097a7}
+.boat-contact__forms .boat-model-status{color:#526b76}
+.request .boat-contact__forms .lead-photo-field input{padding:10px}
+.request .boat-contact__forms .lead-photo-hint{color:#526b76}
+@media(max-width:1000px){.boat-showroom{grid-template-columns:minmax(0,1fr);gap:38px}.boat-showroom__copy h3,.boat-showroom__copy>p:not(.eyebrow){max-width:680px}.boat-delivery{align-items:flex-start}.boat-delivery h3{font-size:22px}}
+@media(max-width:760px){.boat-showroom{padding:65px 20px;gap:32px}.boat-showroom__copy h2{font-size:38px}.boat-showroom__copy h3{font-size:25px;margin-top:20px}.boat-showroom__copy>p:not(.eyebrow){font-size:14px}.boat-showroom__copy .button{width:100%}.boat-showroom__photos{gap:8px}.boat-delivery{display:block;padding:44px 20px}.boat-delivery h2{font-size:34px}.boat-delivery h3{font-size:23px}.boat-delivery .button{width:100%;margin-top:25px}.boat-contact__forms{padding:22px 18px}.boat-contact-tabs{gap:3px;padding:4px}.boat-contact-tabs button{padding:10px 6px;font-size:11px}.request .boat-contact__forms form{gap:20px}.boat-visit-hint{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.boat-showroom__photos img{transition:none}}

@@ -92,11 +92,26 @@ $boatModel = post_text('boat_model');
 $boatProfileId = post_text('boat_profile_id');
 $message = post_text('message');
 $sourceUrl = post_text('source_url');
-if (post_text('form_type') === 'callback' && $name === '') {
+$isDealerVisit = post_text('form_type') === 'dealer_visit';
+$isDealerEnquiry = in_array(post_text('form_type'), ['dealer_enquiry', 'dealer_callback'], true);
+$visitDate = post_text('visit_date');
+$deliveryCity = post_text('delivery_city');
+$isDelivery = post_text('request_purpose') === 'delivery';
+if (!$isDealerVisit && ($deliveryCity !== '' || $isDelivery)) {
+    $message = "Запрос расчёта доставки.\nГород доставки: " . $deliveryCity . ($message !== '' ? "\n\n" . $message : '');
+}
+if (in_array(post_text('form_type'), ['callback', 'dealer_callback'], true) && $name === '') {
     $name = 'Обратный звонок';
 }
 
 $errors = [];
+if (text_length($deliveryCity) > 160 || preg_match('/[\r\n]/', $deliveryCity)) $errors[] = 'Укажите корректный город доставки';
+if ($isDelivery && $deliveryCity === '') $errors[] = 'Укажите город доставки';
+if ($isDealerVisit) {
+    $parsedVisitDate = preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $visitDate) ? DateTimeImmutable::createFromFormat('!Y-m-d', $visitDate, new DateTimeZone('Europe/Moscow')) : false;
+    if (!$parsedVisitDate || $parsedVisitDate->format('Y-m-d') !== $visitDate) $errors[] = 'Выберите корректную дату просмотра';
+    if ($boatModel === '' && $boatProfileId === '') $errors[] = 'Выберите модель лодки';
+}
 if (!preg_match('/^[A-Za-z0-9._:-]{8,128}$/', $requestId)) {
     $errors[] = 'Некорректный идентификатор заявки';
 }
@@ -159,6 +174,13 @@ $config = is_file($configPath) ? require $configPath : null;
 $endpoint = is_array($config) && isset($config['endpoint']) ? trim((string) $config['endpoint']) : '';
 $secret = is_array($config) && isset($config['secret']) ? trim((string) $config['secret']) : '';
 $endpointParts = $endpoint ? parse_url($endpoint) : false;
+if ($isDealerVisit || $isDealerEnquiry) {
+    require_once __DIR__ . '/dealer-visit-functions.php';
+    $visitConfig = dealer_visit_config(is_array($config) ? $config : null, $isDealerEnquiry);
+    $endpoint = $visitConfig['endpoint'] ?? '';
+    $secret = $visitConfig['secret'] ?? '';
+    $endpointParts = $endpoint ? parse_url($endpoint) : false;
+}
 
 if (!$endpointParts || ($endpointParts['scheme'] ?? '') !== 'https' || !$secret) {
     error_log('Tuning lead integration is not configured');
@@ -180,6 +202,14 @@ $leadData = [
     'submitted_at' => gmdate('c'),
 ];
 if ($photo !== null) $leadData['photo'] = $photo;
+if ($isDealerVisit) {
+    $leadData['visit_date'] = $visitDate;
+}
+if ($isDealerVisit || $isDealerEnquiry) {
+    if ($boatProfileId === '') unset($leadData['boat_profile_id']);
+    else $leadData['boat_profile_id'] = (int) $boatProfileId;
+}
+if ($isDealerEnquiry) $leadData['form_type'] = post_text('form_type');
 $payload = json_encode($leadData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
 if ($payload === false) {
@@ -207,6 +237,10 @@ $upstreamStatus = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
 $curlError = curl_error($curl);
 curl_close($curl);
 
+$upstreamPayload = is_string($upstreamBody) ? json_decode($upstreamBody, true) : null;
+if (($isDealerVisit || $isDealerEnquiry) && in_array($upstreamStatus, [400, 409, 503], true) && is_array($upstreamPayload)) {
+    respond_json($upstreamStatus === 400 ? 422 : $upstreamStatus, ['ok' => false, 'message' => (string) ($upstreamPayload['message'] ?? 'Не удалось отправить заявку. Попробуйте позже или позвоните нам.')]);
+}
 if ($upstreamBody === false || $upstreamStatus < 200 || $upstreamStatus >= 300) {
     error_log(sprintf(
         'Tuning lead delivery failed: request_id=%s status=%d transport=%s',
@@ -217,10 +251,20 @@ if ($upstreamBody === false || $upstreamStatus < 200 || $upstreamStatus >= 300) 
     respond_json(502, ['ok' => false, 'message' => 'Корпоративная система временно недоступна']);
 }
 
-$upstreamPayload = json_decode((string) $upstreamBody, true);
 if (!is_array($upstreamPayload) || empty($upstreamPayload['ok'])) {
     error_log(sprintf('Tuning lead delivery returned an invalid response: request_id=%s', $requestId));
     respond_json(502, ['ok' => false, 'message' => 'Некорректный ответ корпоративной системы']);
+}
+if ($isDealerEnquiry && ((int) ($upstreamPayload['order_id'] ?? 0) <= 0 || (int) ($upstreamPayload['event_id'] ?? 0) <= 0)) {
+    error_log('Dealer enquiry was not acknowledged: request_id=' . $requestId);
+    respond_json(502, ['ok' => false, 'message' => 'Не удалось подтвердить заявку. Повторите отправку позже.']);
+}
+if ($isDealerVisit) {
+    if ((int) ($upstreamPayload['event_id'] ?? 0) <= 0 || (int) ($upstreamPayload['order_id'] ?? 0) <= 0 || ($upstreamPayload['visit_date'] ?? null) !== $visitDate) {
+        error_log('Dealer visit was not acknowledged: request_id=' . $requestId);
+        respond_json(502, ['ok' => false, 'message' => 'Не удалось подтвердить заявку на просмотр. Повторите отправку позже.']);
+    }
+    respond_json(202, ['ok' => true, 'visit' => ['date' => $visitDate]]);
 }
 if ($photo !== null && ($upstreamPayload['photo_received'] ?? false) !== true) {
     error_log('Tuning lead photo was not acknowledged: request_id=' . $requestId);

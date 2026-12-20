@@ -69,7 +69,7 @@ function initLeadPhoto(form) {
 function initBodrboLeadForm(leadForm) {
   if (leadForm.dataset.leadReady) return;
   leadForm.dataset.leadReady = 'true';
-  initLeadPhoto(leadForm);
+  if (leadForm.dataset.leadPhoto !== 'false') initLeadPhoto(leadForm);
   const requestIdField = leadForm.elements.request_id;
   const sourceUrlField = leadForm.elements.source_url;
   const submitButton = leadForm.querySelector('button[type="submit"]');
@@ -160,9 +160,17 @@ function initBodrboLeadForm(leadForm) {
       leadForm.reset();
       if (requestIdField) requestIdField.value = '';
       prepareSubmission();
-      showToast('Спасибо! Заявка отправлена — скоро мы свяжемся с вами.');
+      let successMessage = leadForm.dataset.successMessage || 'Спасибо! Заявка отправлена — скоро мы свяжемся с вами.';
+      if (payload.visit?.date) {
+        const visitDate = new Date(payload.visit.date + 'T12:00:00+03:00');
+        if (!Number.isNaN(visitDate.getTime())) {
+          const date = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long' }).format(visitDate);
+          successMessage = `Заявка на просмотр ${date} принята. Даниил позвонит, чтобы согласовать время.`;
+        }
+      }
+      showToast(successMessage);
     } catch (error) {
-      const message = error.status === 413 || error.status === 422
+      const message = [400, 409, 413, 422, 503].includes(error.status)
         ? error.message
         : error.status === 429
         ? 'Слишком много попыток. Подождите несколько минут или позвоните нам.'
@@ -180,5 +188,5 @@ function initBodrboLeadForm(leadForm) {
 document.querySelectorAll('#lead-form, [data-lead-form]').forEach(initBodrboLeadForm);
 
 const callbackWidget = document.createElement('script');
-callbackWidget.src = '/callback-widget.js?v=2';
+callbackWidget.src = '/callback-widget.js?v=3';
 document.head.append(callbackWidget);
