@@ -16,7 +16,7 @@
 .ny-bulb:nth-of-type(4n) ellipse{fill:#b8e3df;filter:drop-shadow(0 0 5px #82d8d0)}
 .new-year-season .mobile-menu{top:140px}
 .new-year-home .hero{padding-top:0;min-height:735px;background:#00263f}
-.new-year-home .hero__photo{inset:0 0 0 31%;background-image:url('/assets/seasonal/workshop-new-year.jpg');background-position:63% center;filter:none}
+.new-year-home .hero__photo{inset:0 0 0 31%;filter:none}
 .new-year-home .hero__photo:after{background:linear-gradient(90deg,#00263f 0%,#00263ff0 8%,#00263f90 28%,#00263f08 65%),linear-gradient(0deg,#00263ff2 0%,#00263f08 38%,#00263f15 80%)}
 .new-year-home .hero__grid{inset:0;opacity:.5}
 .new-year-home .hero__content{padding:58px 0 60px}
@@ -73,7 +73,7 @@
   .new-year-home .hero__tags{margin:20px 0;gap:9px 13px}.new-year-home .hero__tags span{font-size:9px}.new-year-home .hero__tags span:not(:last-child):after{margin-left:13px}
   .new-year-home .hero__actions{flex-direction:row;gap:9px;margin-top:24px;flex-wrap:wrap}.new-year-home .hero__actions .button{min-height:51px;flex:1;padding:0 12px;font-size:9px;white-space:nowrap}
   .new-year-home .trust-row{gap:15px;flex-wrap:wrap;margin-top:28px}.new-year-home .trust-row>div{padding:0;border:0;gap:6px}.new-year-home .trust-row b{font-size:12px}.new-year-home .trust-row span{font-size:9px}
-  .new-year-home .hero__photo{inset:auto 0 0;height:380px;background-position:100% 58%}.new-year-home .hero__photo:after{background:linear-gradient(180deg,#00263f 0%,#00263f50 22%,transparent 55%,#00263f75)}
+  .new-year-home .hero__photo{inset:auto 0 0;height:380px;background-position:85% center}.new-year-home .hero__photo:after{background:linear-gradient(180deg,#00263f 0%,#00263f50 22%,transparent 55%,#00263f75)}
   .new-year-home .hero__grid{display:none}.ny-year{width:95px;height:95px;bottom:35px;right:25px}.ny-year strong{font-size:32px}.ny-year span{font-size:6px}.new-year-home .hero__marker{font-size:6px;bottom:13px;left:20px;right:auto}
   .ny-wish{padding:28px 20px;gap:17px;flex-wrap:wrap}.ny-wish>svg{width:49px;align-self:flex-start;margin-top:2px}.ny-wish>div{flex:1;min-width:210px}.ny-wish h2{font-size:19px;line-height:1.2}.ny-wish p{font-size:12px}.ny-wish>a{margin-left:66px}
   .new-year-home .services{padding-top:60px}.new-year-home .request:before{left:20px;top:24px;font-size:9px}
