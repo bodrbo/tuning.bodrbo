@@ -153,7 +153,7 @@ function add_catalog_product_slugs(array $products): array
 function safe_image_url(string $url): string
 {
     $parts = $url !== '' ? parse_url($url) : false;
-    if (!$parts || ($parts['scheme'] ?? '') !== 'https' || ($parts['host'] ?? '') !== 'static.marinerocket.ru') {
+    if (!$parts || ($parts['scheme'] ?? '') !== 'https' || !in_array($parts['host'] ?? '', ['static.marinerocket.ru', 'images.marinerocket.ru'], true)) {
         return '';
     }
     return $url;
